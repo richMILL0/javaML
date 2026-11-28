@@ -15,6 +15,8 @@ record Result(String predict, String real) {
 }
 
 class Terminal {
+
+    static List<Integer> ranks = new ArrayList<>(List.of(10, 30, 50));
     public static void main() throws IOException {
         Path path = Paths.get("atp_matches_2024_drop_dup.csv");
         Pattern reg = Pattern.compile("[A-Za-z]");
@@ -62,6 +64,24 @@ class Terminal {
 
         System.out.println("closest=" + counts[0] + " farthest=" + counts[1]);
         System.out.println("Без учета gap=" + p[0] / total_number + ", с учетом gap=" + p[1] / total_number);
+
+        System.out.println(favoriteTier(10, 50));
+        System.out.println(favoriteTier(11, 50));
+        System.out.println(favoriteTier(30, 50));
+        System.out.println(favoriteTier(31, 50));
+        System.out.println(favoriteTier(50, 10));
+    }
+
+    protected static int tierForRank(int rank) {
+        int i = 0;
+        while (ranks.get(i) < rank) {
+            i++;
+        }
+        return i + 1;
+    }
+
+    public static int favoriteTier(int rankA, int rankB) {
+        return tierForRank(rankA) < tierForRank(rankB) ? tierForRank(rankA) : tierForRank(rankB);
     }
 }
 

@@ -12,7 +12,7 @@ public class BrierCheck {
         int[] matches = new int[1];
 
         try(Stream<String> stream = Files.lines(path, StandardCharsets.UTF_8)) {
-            stream.filter(str -> !str.startsWith("fav_won"))
+            stream.filter(str -> !str.startsWith("a_won"))
                 .forEach(str -> {
                     String[] parameters = str.split(",");
                     if (parameters.length < 3) {

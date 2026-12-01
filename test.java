@@ -13,6 +13,8 @@ record Result(String predict, String real) {
         return predict() + " | " + real();
     }
 }
+record PredictPlayer(String name, Double rate) {}
+record PredictOnGame(PredictPlayer player1, PredictPlayer player2) {}
 
 class Terminal {
 
@@ -82,6 +84,14 @@ class Terminal {
 
     public static int favoriteTier(int rankA, int rankB) {
         return tierForRank(rankA) < tierForRank(rankB) ? tierForRank(rankA) : tierForRank(rankB);
+    }
+
+    public PredictOnGame assignOdds(Player playerA, Player playerB, PredictPlayer predPlayer1, PredictPlayer predPlayer2) {
+        if (playerA.name().equals(predPlayer1.name())) {
+            return new PredictOnGame(predPlayer1, predPlayer2);
+        } else {
+            return new PredictOnGame(predPlayer2, predPlayer1);
+        }
     }
 }
 

@@ -15,6 +15,7 @@ record Result(String predict, String real) {
 }
 record PredictPlayer(String name, Double rate) {}
 record PredictOnGame(PredictPlayer player1, PredictPlayer player2) {}
+record MarketProbabilities(Double pMarketPlayerA, Double pMarketPlayerB) {}
 
 class Terminal {
 
@@ -72,6 +73,12 @@ class Terminal {
         System.out.println(favoriteTier(30, 50));
         System.out.println(favoriteTier(31, 50));
         System.out.println(favoriteTier(50, 10));
+
+        System.out.println("pMarketPlayerA=" + calculateMarketProbabilities(1.503, 2.750).pMarketPlayerA() +
+                           "pMarketPlayerB=" + calculateMarketProbabilities(1.503, 2.750).pMarketPlayerB());
+
+        System.out.println("pMarketPlayerA=" + calculateMarketProbabilities(1.9, 1.9).pMarketPlayerA() +
+                           "pMarketPlayerB=" + calculateMarketProbabilities(1.9, 1.9).pMarketPlayerB());
     }
 
     protected static int tierForRank(int rank) {
@@ -100,6 +107,21 @@ class Terminal {
         } else {
             return new PredictOnGame(predPlayer2, predPlayer1);
         }
+    }
+
+    public static MarketProbabilities calculateMarketProbabilities(Double ratePlayerA, Double ratePlayerB) {
+        if (ratePlayerA == null || ratePlayerB == null || !Double.isFinite(ratePlayerA) || !Double.isFinite(ratePlayerB)) {
+            throw new IllegalArgumentException("Некорректный коэф");
+        }
+
+        if (ratePlayerA <= 1 || ratePlayerB <= 1) {
+            throw new IllegalArgumentException("Коэф должен быть > 1");
+        }
+
+        Double sum = 1 / ratePlayerA + 1 / ratePlayerB;
+        Double pMarketPlayerA = (1 / ratePlayerA) / sum;
+        Double pMarketPlayerB = (1 / ratePlayerB) / sum;
+        return new MarketProbabilities(pMarketPlayerA, pMarketPlayerB);
     }
 }
 

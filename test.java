@@ -87,6 +87,14 @@ class Terminal {
     }
 
     public PredictOnGame assignOdds(Player playerA, Player playerB, PredictPlayer predPlayer1, PredictPlayer predPlayer2) {
+        if (!playerA.name().equals(predPlayer1.name()) && !playerA.name().equals(predPlayer2.name())) {
+            throw new IllegalArgumentException("Неверно переданы данные игроков");
+        }
+
+        if (!playerB.name().equals(predPlayer1.name()) && !playerB.name().equals(predPlayer2.name())) {
+            throw new IllegalArgumentException("Неверно переданы данные игроков");
+        }
+
         if (playerA.name().equals(predPlayer1.name())) {
             return new PredictOnGame(predPlayer1, predPlayer2);
         } else {
